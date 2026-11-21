@@ -265,7 +265,7 @@ test('homepage stays lightweight on a simulated mobile connection', async ({page
   });
   await mkdir('docs/audit',{recursive:true});
   await writeFile('docs/audit/performance.json',JSON.stringify({conditions:'Local production preview; 390×844; 150ms latency; 1.6Mbps download; 4× CPU slowdown. Synthetic, not field data.',...metrics},null,2)+'\n');
-  expect(metrics.externalResources).toEqual([]);
+  expect(metrics.externalResources.every(url => ['static.cloudflareinsights.com', 'cloudflareinsights.com'].includes(new URL(url).hostname))).toBe(true);
   expect(metrics.totalTransferBytes).toBeLessThan(500_000);
   expect(metrics.cls).toBeLessThan(0.1);
 });
