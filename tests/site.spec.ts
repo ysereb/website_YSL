@@ -142,13 +142,13 @@ test('homepage mission keeps two lines and lab-life uses the responsive Cheesequ
   }
 });
 
-test('team separates six current members from a compact, factual alumni section', async ({page}) => {
+test('team separates ten current members from a compact, factual alumni section', async ({page}) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({width, height:1000});
     await page.goto(route('team/'));
     const people = page.locator('.people > .person');
-    await expect(people).toHaveCount(6);
-    await expect(people.locator('h2')).toHaveText(['Yevgeniy (Jay) Serebrenik', 'Katherine Larrimore', 'Rahul Saxena', 'Dominick Spera', 'Sushmitha Kalakuntla', 'Ahil Tomy']);
+    await expect(people).toHaveCount(10);
+    await expect(people.locator('h2')).toHaveText(['Yevgeniy (Jay) Serebrenik', 'Katherine Larrimore', 'Rahul Saxena', 'Dominick Spera', 'Sushmitha Kalakuntla', 'Ahil Tomy', 'Srihitha Anugu', 'Ishani Jena', 'Kristen Truong', 'Srikar Nagabhushan']);
     await expect(page.locator('.people').getByText('Olivia Norris', {exact:true})).toHaveCount(0);
     const alumni = page.locator('section.alumni');
     await expect(alumni.getByRole('heading', {name:'Alumni', exact:true})).toBeVisible();
@@ -240,7 +240,7 @@ test('works without JavaScript and at narrow widths', async ({browser})=>{
   await page.goto(`http://127.0.0.1:4321${route('')}`);
   await expect(page.getByRole('navigation',{name:'Main navigation'})).toBeVisible();
   await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Publications'}).click();
-  await expect(page.locator('.publication')).toHaveCount(9);
+  await expect(page.locator('.publication')).toHaveCount(10);
   for(const path of routes){await page.goto(`http://127.0.0.1:4321${route(path)}`);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),path).toBe(true);}
   await context.close();
 });

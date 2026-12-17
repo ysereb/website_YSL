@@ -178,5 +178,37 @@
     "width": 1000,
     "height": 1000,
     "variants": []
+  },
+  "/images/srihitha-anugu.webp": {
+    "width": 512,
+    "height": 512,
+    "variants": []
+  },
+  "/images/ishani-jena.webp": {
+    "width": 700,
+    "height": 700,
+    "variants": []
+  },
+  "/images/kristen-truong.webp": {
+    "width": 700,
+    "height": 700,
+    "variants": []
+  },
+  "/images/srikar-nagabhushan.webp": {
+    "width": 700,
+    "height": 700,
+    "variants": []
+  },
+  "/images/photos/holiday-dinner-2026.webp": {
+    "width": 1600,
+    "height": 1213,
+    "variants": [
+      {
+        "path": "/images/photos/holiday-dinner-2026-800.webp",
+        "width": 800,
+        "height": 607,
+        "bytes": 100222
+      }
+    ]
   }
 }
